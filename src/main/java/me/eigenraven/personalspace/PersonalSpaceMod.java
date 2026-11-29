@@ -102,6 +102,13 @@ public class PersonalSpaceMod {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
+        // UtilityWorlds provides the same feature set and the two cannot coexist; refuse to load alongside it rather
+        // than silently fighting over dimensions. (UtilityWorlds only exists for 1.7.10, so this is a safety net for
+        // worlds moved over from a 1.7.10 instance.)
+        if (Loader.isModLoaded("utilityworlds")) {
+            throw new RuntimeException(
+                    "PersonalSpace cannot be loaded in the same instance as the utilityworlds mod, because it replaces its functionality");
+        }
         proxy.preInit(event);
         Packets.INSTANCE.register();
 
