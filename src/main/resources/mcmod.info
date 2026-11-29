@@ -13,7 +13,7 @@
         "eigenraven"
       ],
       "credits": "Ported from 1.7.10 to 1.12.2",
-      "logoFile": "",
+      "logoFile": "logo.png",
       "screenshots": [],
       "parent": ""
     }
