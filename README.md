@@ -86,9 +86,30 @@ asset paths containing uppercase letters, so language files must be named in low
 
 ## Licence
 
-Same as the original project - see [src/main/resources/LICENSE](./src/main/resources/LICENSE).
+This project is a **modified version** of PersonalSpace by eigenraven, and is distributed under the same
+**GNU Lesser General Public License v3.0** (LGPL-3.0). The full licence text is in [LICENSE](./LICENSE) and is
+also shipped inside the built jar.
+
+### LGPL-3.0 compliance notes
+
+* **Origin** - the original work is
+  [GTNewHorizons/PersonalSpace](https://github.com/GTNewHorizons/PersonalSpace), written for Minecraft 1.7.10.
+* **Modifications** - switched the target Minecraft version from 1.7.10 to 1.12.2 and rewrote the affected code
+  accordingly; the complete list of functional and API changes is in [PORTING.md](./PORTING.md). Per LGPL-3.0 §2 the
+  modified library continues to function on its own without any application supplying extra functions or data.
+* **Corresponding source** - this repository *is* the corresponding source for the published jar; it builds with the
+  unmodified Gradle wrapper included here (see [Building](#building)). No functionality has been removed from the
+  source distribution.
+* **Relinking** - Minecraft mods are linked against Minecraft and Forge at build time, not against a bundled library,
+  so end users can substitute a modified build of this mod without restrictions. Nothing here prevents replacing or
+  reverse-engineering the mod for debugging your own modifications.
+* **No warranty** - as per LGPL-3.0 §15/§16, the software is provided without warranty and the authors are not liable
+  for damages.
+
+If you redistribute a modified jar, keep the `LICENSE` file next to it and state what you changed.
 
 ## Credits
 
-* **eigenraven** - original PersonalSpace mod for 1.7.10
-* Ported to 1.12.2 with the 1.12.2 API rewrites documented in [PORTING.md](./PORTING.md)
+* **eigenraven** - original PersonalSpace mod for 1.7.10, whose code this port is derived from
+* The 1.12.2 port rewrites are documented in [PORTING.md](./PORTING.md)
+
