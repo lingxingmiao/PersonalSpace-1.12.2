@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "normal": {
+      "model": "personalspace:personal_portal"
+    },
+    "inventory": {
+      "model": "personalspace:personal_portal"
+    }
+  }
+}

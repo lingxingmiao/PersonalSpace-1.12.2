@@ -1,0 +1,59 @@
+plugins {
+    id 'java'
+    id 'java-library'
+    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
+}
+
+group = project.property('maven_group')
+version = project.property('mod_version')
+
+base {
+    archivesName.set(project.property('archives_base_name'))
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(8))
+        vendor.set(JvmVendorSpec.AZUL)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xmaxerrs', '5000', '-Xdiags:verbose'])
+}
+
+minecraft {
+    mcVersion.set('1.12.2')
+    mcpMappingChannel.set('stable')
+    mcpMappingVersion.set('39')
+    username.set(project.property('minecraft_username'))
+    useDependencyAccessTransformers.set(true)
+
+    extraRunJvmArguments.addAll(['-ea:me.eigenraven.personalspace'])
+}
+
+repositories {
+    maven {
+        name = 'CleanroomMC Maven'
+        url = 'https://maven.cleanroommc.com'
+    }
+    maven {
+        name = 'GTNH Maven'
+        url = 'https://nexus.gtnewhorizons.com/repository/public/'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    // No hard mod dependencies: every optional integration (AE2, Thaumcraft, Natura,
+    // Galacticraft/GS sky renderers) is resolved reflectively at runtime.
+}
+
+tasks.withType(ProcessResources).configureEach {
+    inputs.property 'version', project.version
+    filesMatching(['mcmod.info']) {
+        expand('version': project.version, 'mcversion': '1.12.2')
+    }
+}

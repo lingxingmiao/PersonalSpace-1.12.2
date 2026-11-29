@@ -1,0 +1,21 @@
+{
+  "modListVersion": 2,
+  "modList": [
+    {
+      "modid": "personalspace",
+      "name": "PersonalSpace",
+      "description": "Personal, customizable dimensions for players",
+      "version": "${version}",
+      "mcversion": "${mcversion}",
+      "url": "https://github.com/GTNewHorizons/PersonalSpace",
+      "updateUrl": "",
+      "authorList": [
+        "eigenraven"
+      ],
+      "credits": "Ported from 1.7.10 to 1.12.2",
+      "logoFile": "",
+      "screenshots": [],
+      "parent": ""
+    }
+  ]
+}

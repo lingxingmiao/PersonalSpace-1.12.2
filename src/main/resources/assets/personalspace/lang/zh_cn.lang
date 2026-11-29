@@ -1,0 +1,101 @@
+tile.personal_portal.name=私人维度传送门
+tile.personal_portal_legacy.name=旧版私人维度传送门（UtilityWorlds 迁移）
+
+chat.overworldPersonalDimension=私人维度只能在主世界创建
+chat.personalWorld.created=私人维度创建成功！
+chat.personalWorld.updated=私人维度更新成功！
+chat.personalWorld.relinked=传送门已在维度 %d 中重新连接
+chat.personalWorld.relinked.error=传送门未重新连接，否则会失去进入该维度的通道。
+chat.personalWorld.proximity=距离另一个传送门太近了。
+chat.personalWorld.denied=设置未修改：权限不足。
+chat.personalWorld.badLayers=设置未修改：使用了不允许的方块层。
+
+gui.personalWorld.voidWorld=虚空世界
+gui.personalWorld.biome=生物群系
+gui.personalWorld.presets=预设
+gui.personalWorld.layers=方块层
+
+gui.personalWorld.skyColor=天空颜色
+gui.personalWorld.skyColor.red=红： 
+gui.personalWorld.skyColor.green=绿： 
+gui.personalWorld.skyColor.blue=蓝： 
+gui.personalWorld.starBrightness=星光亮度
+
+gui.personalWorld.vegetation=植被
+gui.personalWorld.trees=树木
+gui.personalWorld.weather=天气
+gui.personalWorld.clouds=云
+
+gui.personalWorld.invalidSyntax=格式错误
+gui.personalWorld.notAllowed=服务器配置不允许
+
+gui.personalWorld.skyType.VANILLA=原版天空
+gui.personalWorld.skyType.END=末地天空
+gui.personalWorld.skyType.BARNADA_C=巴纳德 C 天空
+gui.personalWorld.skyType.GARDEN_OF_GLASS=玻璃花园天空
+gui.personalWorld.skyType.OUTER_SPACE=外太空天空
+
+gui.personalWorld.boundary=边界
+gui.personalWorld.boundary.a=边界 A
+gui.personalWorld.boundary.b=边界 B
+gui.personalWorld.boundary.a.short=A
+gui.personalWorld.boundary.b.short=B
+gui.personalWorld.boundary.chunks=边界区块 X × Z（0-20）
+
+gui.personalWorld.boundary.none=无
+gui.personalWorld.boundary.none.short=-
+gui.personalWorld.boundary.unknown.short=?
+gui.personalWorld.boundary.metaValue=元数据=%d
+gui.personalWorld.boundary.allowedValue=允许=%s
+gui.personalWorld.boundary.allowed=允许：%s
+gui.personalWorld.boundary.invalidMeta=无效的元数据
+gui.personalWorld.boundary.blockNotAllowed.a=边界 A 方块不被允许
+gui.personalWorld.boundary.blockNotAllowed.b=边界 B 方块不被允许
+gui.personalWorld.boundary.range=0-20
+
+gui.personalWorld.gap=间隔区块（0-5）
+gui.personalWorld.gap.a=间隔 A
+gui.personalWorld.gap.b=间隔 B
+gui.personalWorld.gap.c=间隔 C
+gui.personalWorld.gap.a.short=A
+gui.personalWorld.gap.b.short=B
+gui.personalWorld.gap.c.short=C
+gui.personalWorld.gap.widthRange=0-5
+gui.personalWorld.gap.preset.ROAD=道路
+gui.personalWorld.gap.preset.SOLID=实心
+gui.personalWorld.applyToAllSurfaceLayers=应用到所有表面层
+gui.personalWorld.gap.blockNotAllowed.a=间隔 A 方块不被允许
+gui.personalWorld.gap.blockNotAllowed.b=间隔 B 方块不被允许
+gui.personalWorld.gap.blockNotAllowed.c=间隔 C 方块不被允许
+
+gui.personalWorld.center.enable=中心标记
+gui.personalWorld.center.block=中心方块
+gui.personalWorld.center.block.short=C
+gui.personalWorld.center.blockNotAllowed=中心方块不被允许
+gui.personalWorld.center.dir.SE=东南（X+ Z+）
+gui.personalWorld.center.dir.SW=西南（X- Z+）
+gui.personalWorld.center.dir.NE=东北（X+ Z-）
+gui.personalWorld.center.dir.NW=西北（X- Z-）
+
+gui.personalWorld.button.plus=+
+gui.personalWorld.button.minus=-
+gui.personalWorld.multiply=×
+
+gui.personalWorld.moreSettings=更多设置
+gui.personalWorld.moreSettings.tooltip=打开地形生成与边界设置
+gui.personalWorld.backToMain=返回
+gui.personalWorld.backToMain.tooltip=返回主页面
+
+commands.pspace.usage=/pspace (give-portal <玩家> <维度> [X] [Y] [Z])|(tpx <玩家> <维度> [X Y Z])|(ls)|(where <玩家>)|(allow-worldgen-change <维度>)|(reload-config)
+commands.pspace.badDimension=指定的维度不存在
+commands.pspace.where=玩家 %s 位于维度 %d
+commands.pspace.tpx=已将玩家 %s 传送到维度 %d：%s
+commands.pspace.allow-worldgen-change=已为玩家 %s 解锁维度 %d 的地形生成设置
+commands.pspace.reload-config.success=配置已重新加载并同步到所有客户端。
+commands.pspace.reload-config.fail=重新加载配置失败：找不到配置文件。
+
+gui.personalWorld.water=水层高度（0-64）
+gui.personalWorld.water.lava=岩浆
+gui.personalWorld.water.range=0-64
+gui.personalWorld.water.tooHigh=水层超出世界高度
+gui.personalWorld.water.short=水层高度
