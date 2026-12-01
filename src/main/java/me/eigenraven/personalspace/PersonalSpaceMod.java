@@ -68,7 +68,7 @@ public class PersonalSpaceMod {
 
     public static final String MODID = "personalspace";
     public static final String MODNAME = "PersonalSpace";
-    public static final String VERSION = "1.1.1";
+    public static final String VERSION = "1.1.2";
 
     public static final String DIM_METADATA_FILE = "personalspace_metadata.cfg";
 
