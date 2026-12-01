@@ -233,11 +233,30 @@ public class PersonalSpaceMod {
         event.registerServerCommand(new PersonalSpaceCommand());
     }
 
+    /**
+     * Locates the current save directory without forcing any world to load.
+     * <p>
+     * {@code DimensionManager.getCurrentSaveRootDirectory()} only answers once the overworld exists, and asking the
+     * server for dimension 0 is not an option either: at {@code FMLServerAboutToStartEvent} Forge routes that through
+     * {@code DimensionManager.initDimension}, which throws "Cannot Hotload Dim: Overworld is not Loaded!". So when the
+     * path is not available yet this simply returns null and the caller retries later.
+     */
+    private static File resolveSaveDirectory() {
+        File saveDir = DimensionManager.getCurrentSaveRootDirectory();
+        if (saveDir != null && saveDir.isDirectory()) {
+            return saveDir;
+        }
+        return null;
+    }
+
     void loadDimensionConfigs() {
         try {
             deregisterDimensions(false);
-            File saveDir = DimensionManager.getCurrentSaveRootDirectory();
+            File saveDir = resolveSaveDirectory();
             if (saveDir == null || !saveDir.isDirectory()) {
+                LOG.warn(
+                        "PersonalSpace could not resolve the save directory yet; personal dimensions will be "
+                                + "registered on the next server lifecycle event");
                 return;
             }
             LOG.info("Searching for PS worlds at {}", saveDir.getPath());
@@ -505,6 +524,11 @@ public class PersonalSpaceMod {
     @Mod.EventHandler
     public void serverStarted(FMLServerStartedEvent event) {
         proxy.serverStarted(event);
+        // Safety net: if the save directory was not resolvable yet in serverAboutToStart (fresh world, where Forge has
+        // not created the overworld at that point), register the personal dimensions now that it certainly exists.
+        if (CommonProxy.getDimensionConfigObjects(false).isEmpty()) {
+            loadDimensionConfigs();
+        }
     }
 
     @Mod.EventHandler

@@ -57,8 +57,20 @@ public class PersonalWorldProvider extends WorldProvider {
                         new Throwable());
             }
             this.config = DimensionConfig.getForDimension(this.getDimension(), isClient);
+            if (this.config == null && isClient) {
+                // The client can reach a personal dimension before the server's dimension list packet has been
+                // processed (the dimension is entered during the connection handshake). Fall back to a default config
+                // so the provider keeps working; the real one arrives moments later.
+                this.config = new DimensionConfig();
+                this.config.setAllowGenerationChanges(true);
+                if (Config.debugLogging) {
+                    PersonalSpaceMod.LOG.info(
+                            "PersonalSpace: using a provisional config for client dimension {} until the server sends the real one",
+                            this.getDimension());
+                }
+            }
             if (this.config == null) {
-                PersonalSpaceMod.LOG.fatal(
+                PersonalSpaceMod.LOG.error(
                         "PersonalSpace couldn't find dimension config for dimension {}, detected side: {}\nknown client dimension IDs: {}\nknown server dimension IDs: {}\n",
                         this.getDimension(),
                         isClient ? "CLIENT" : "SERVER",
