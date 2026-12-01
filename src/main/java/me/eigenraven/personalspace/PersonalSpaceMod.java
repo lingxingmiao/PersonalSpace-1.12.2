@@ -68,7 +68,7 @@ public class PersonalSpaceMod {
 
     public static final String MODID = "personalspace";
     public static final String MODNAME = "PersonalSpace";
-    public static final String VERSION = "1.1.2";
+    public static final String VERSION = "1.1.3";
 
     public static final String DIM_METADATA_FILE = "personalspace_metadata.cfg";
 
@@ -102,12 +102,11 @@ public class PersonalSpaceMod {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        // UtilityWorlds provides the same feature set and the two cannot coexist; refuse to load alongside it rather
-        // than silently fighting over dimensions. (UtilityWorlds only exists for 1.7.10, so this is a safety net for
-        // worlds moved over from a 1.7.10 instance.)
+        // Both mods create personal dimensions and would fight over dimension ids, so refuse to run alongside
+        // UtilityWorlds instead of failing in confusing ways later.
         if (Loader.isModLoaded("utilityworlds")) {
             throw new RuntimeException(
-                    "PersonalSpace cannot be loaded in the same instance as the utilityworlds mod, because it replaces its functionality");
+                    "PersonalSpace cannot be loaded in the same instance as the UtilityWorlds mod, because it replaces its functionality. Please remove one of them.");
         }
         proxy.preInit(event);
         Packets.INSTANCE.register();
