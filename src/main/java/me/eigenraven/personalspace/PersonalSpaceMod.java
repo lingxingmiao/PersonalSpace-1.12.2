@@ -68,7 +68,7 @@ public class PersonalSpaceMod {
 
     public static final String MODID = "personalspace";
     public static final String MODNAME = "PersonalSpace";
-    public static final String VERSION = "1.1.3";
+    public static final String VERSION = "1.1.4";
 
     public static final String DIM_METADATA_FILE = "personalspace_metadata.cfg";
 
@@ -588,6 +588,26 @@ public class PersonalSpaceMod {
     public void playerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.player instanceof EntityPlayerMP) {
             Packets.INSTANCE.sendWorldListTo((EntityPlayerMP) event.player);
+        }
+    }
+
+    /**
+     * Sends the dimension list as early as possible.
+     * <p>
+     * The client builds a WorldClient through {@code DimensionManager.createProviderFor} when it receives
+     * {@code SPacketRespawn} for a personal dimension, so the ids must be registered before the player is ever moved
+     * into one. {@code PlayerLoggedInEvent} can fire after that packet on a fast connection, hence this earlier hook
+     * as well; the login hook stays as a fallback for clients that were already connected.
+     */
+    @SubscribeEvent
+    public void clientConnected(net.minecraftforge.fml.common.network.FMLNetworkEvent.ServerConnectionFromClientEvent event) {
+        net.minecraft.network.play.INetHandlerPlayServer handler = event.getHandler();
+        if (handler instanceof net.minecraft.network.NetHandlerPlayServer) {
+            net.minecraft.entity.player.EntityPlayerMP player =
+                    ((net.minecraft.network.NetHandlerPlayServer) handler).player;
+            if (player != null) {
+                Packets.INSTANCE.sendWorldListTo(player);
+            }
         }
     }
     @SubscribeEvent

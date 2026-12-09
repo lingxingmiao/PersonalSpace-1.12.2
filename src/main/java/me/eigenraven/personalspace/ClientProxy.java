@@ -96,6 +96,14 @@ public class ClientProxy extends CommonProxy {
 
     @Override
     public void handleWorldList(Packets.WorldListMessage message) {
+        // Register the dimension ids immediately, on the network thread. Deferring this with addScheduledTask ran it
+        // a tick later, but the client builds a WorldClient for a personal dimension as soon as SPacketRespawn arrives
+        // - which can be the same tick - and that threw "Could not get provider type for dimension N". Registering
+        // only touches the static DimensionManager tables, so it is safe to do here.
+        for (int i = 0; i < message.dimIds.size(); i++) {
+            message.dimConfigs.get(i).registerWithDimensionManager(message.dimIds.get(i), true);
+        }
+        // The config lists are read by the GUI, which must run on the client thread.
         net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getMinecraft();
         mc.addScheduledTask(() -> {
             PersonalSpaceMod.clientAllowedBiomes = toList(message.allowedBiomes);
@@ -103,9 +111,6 @@ public class ClientProxy extends CommonProxy {
             PersonalSpaceMod.clientAllowedBoundaryBlocks = toList(message.allowedBoundaryBlocks);
             PersonalSpaceMod.clientAllowedGapBlocks = toList(message.allowedGapBlocks);
             PersonalSpaceMod.clientAllowedCenterBlocks = toList(message.allowedCenterBlocks);
-            for (int i = 0; i < message.dimIds.size(); i++) {
-                message.dimConfigs.get(i).registerWithDimensionManager(message.dimIds.get(i), true);
-            }
         });
     }
 

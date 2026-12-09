@@ -625,19 +625,20 @@ public class DimensionConfig {
 
     @SuppressWarnings("unchecked")
     public void registerWithDimensionManager(int dimId, boolean isClient) {
-        if (!isClient) {
-            DimensionType type = getOrCreateDimensionType();
-            if (!DimensionManager.isDimensionRegistered(dimId)) {
-                DimensionManager.registerDimension(dimId, type);
-                if (Config.debugLogging) {
-                    PersonalSpaceMod.LOG
-                            .info("DimensionConfig registered for dim {}, client {}", dimId, isClient, new Throwable());
-                }
-            } else if (DimensionManager.getProviderType(dimId) != type) {
-                // Somebody else owns this id (or a stale mapping): re-point it at us so the provider is ours.
-                DimensionManager.unregisterDimension(dimId);
-                DimensionManager.registerDimension(dimId, type);
+        // Both sides need the DimensionManager entry: the client builds a WorldClient through
+        // DimensionManager.createProviderFor whenever the server sends SPacketRespawn for a personal dimension, and
+        // that throws "Could not get provider type for dimension N" if the id was never registered locally.
+        DimensionType type = getOrCreateDimensionType();
+        if (!DimensionManager.isDimensionRegistered(dimId)) {
+            DimensionManager.registerDimension(dimId, type);
+            if (Config.debugLogging) {
+                PersonalSpaceMod.LOG
+                        .info("DimensionConfig registered for dim {}, client {}", dimId, isClient, new Throwable());
             }
+        } else if (DimensionManager.getProviderType(dimId) != type) {
+            // Somebody else owns this id (or a stale mapping): re-point it at us so the provider is ours.
+            DimensionManager.unregisterDimension(dimId);
+            DimensionManager.registerDimension(dimId, type);
         }
         synchronized (CommonProxy.getDimensionConfigObjects(isClient)) {
             DimensionConfig existing = CommonProxy.getDimensionConfigObjects(isClient).get(dimId);
